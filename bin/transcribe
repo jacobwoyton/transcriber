@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$HOME/Developer/transcriber/.venv/bin/python" "$HOME/Developer/transcriber/transcribe.py" "$@"
