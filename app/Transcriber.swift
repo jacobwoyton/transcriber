@@ -32,6 +32,7 @@ final class Transcriber: ObservableObject {
     @AppStorage("language") var language = "auto"
     @AppStorage("clean") var clean = false
     @AppStorage("timestamps") var timestamps = false
+    @AppStorage("speakers") var speakers = false
     static let transcriptsFolder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Transcripts")
     private var process: Process?
     private var cancelled = false
@@ -109,7 +110,7 @@ final class Transcriber: ObservableObject {
         worker.executableURL = URL(fileURLWithPath: root + "/.venv/bin/python")
         var arguments = [root + "/transcribe.py", "--events", "--language", language]
         if clean { arguments.append("--clean") }
-        if timestamps { arguments.append("--timestamps") }
+        if speakers { arguments.append("--speakers") } else if timestamps { arguments.append("--timestamps") }
         if first.inbox != nil { arguments += ["--output-dir", Self.transcriptsFolder.path] }
         worker.arguments = arguments + ["--"] + batch.compactMap(\.source?.path)
         let pipe = Pipe()
@@ -238,12 +239,17 @@ struct ContentView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Picker("Sprache", selection: model.$language) {
-                    ForEach(languages, id: \.0) { Text($0.1).tag($0.0) }
+                HStack(spacing: 18) {
+                    Picker("Sprache", selection: model.$language) {
+                        ForEach(languages, id: \.0) { Text($0.1).tag($0.0) }
+                    }
+                    .fixedSize()
+                    Toggle("Sprecher erkennen", isOn: model.$speakers)
+                        .help("Beschriftet bis zu 8 Personen, mit Zeit für jeden Redebeitrag")
                 }
                 HStack(spacing: 18) {
                     Toggle("Füllwörter entfernen", isOn: model.$clean)
-                    Toggle("Zeitmarken", isOn: model.$timestamps)
+                    Toggle("Zeitmarken", isOn: model.$timestamps).disabled(model.speakers)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
