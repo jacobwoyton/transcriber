@@ -4,6 +4,8 @@ A small Mac app that turns audio and video files into text, entirely offline. Dr
 `.txt` transcript. It runs [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) on the
 Mac's GPU through [mlx-audio](https://github.com/Neywa-Labs/mlx-audio).
 
+<img src="docs/screenshot.png" width="440" alt="Transcriber window with two finished transcripts and a third file in progress">
+
 - Takes any format ffmpeg can read, plus recordings dragged straight from Voice Memos
 - 14 languages, detected automatically: Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese,
   Korean, Polish, Portuguese, Spanish, Vietnamese
